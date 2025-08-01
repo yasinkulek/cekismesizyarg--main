@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Çekişmesiz yargı işleri için avukatsız başvuru rehberi">
+    <title>Çekişmesiz Yargı - Avukatsız Başvuru Rehberi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chat.css">
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand" onclick="showPage('home')">
+                <i class="fas fa-balance-scale"></i>
+                <span>Çekişmesiz Yargı</span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('home')">
+                        <i class="fas fa-home"></i>
+                        Ana Sayfa
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-cogs"></i>
+                        İşlemler
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item" onclick="showDisclaimerModal('ad-soyad')">
+                            <h4>Ad Soyad Değişikliği</h4>
+                            <p>Kişisel ad ve soyad değişikliği işlemleri</p>
+                        </div>
+                        <div class="dropdown-item" onclick="showDisclaimerModal('evlenme-izni')">
+                            <h4>Evlenme Yaşı Gelmeyene Evlenme İzni</h4>
+                            <p>18 yaşından küçükler için evlenme izni</p>
+                        </div>
+                        <div class="dropdown-item" onclick="showDisclaimerModal('ergin-kilma')">
+                            <h4>Ergin Kılınma</h4>
+                            <p>Reşit olmayan kişilerin ergin kılınması</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('contact')">
+                        <i class="fas fa-envelope"></i>
+                        İletişim
+                    </a>
+                </li>
+            </ul>
+            
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Ana Sayfa -->
+        <section id="home" class="page-section active">
+            <div class="main-content">
+            <div class="info-section">
+                <h2>Hoş Geldiniz</h2>
+                    <p style="color: var(--text-primary); margin-bottom: 1.5rem;">
+                    Bu platform, çekişmesiz yargı işlemlerinizi kolaylaştırmak için tasarlanmıştır. 
+                        Aşağıdaki işlemlerden birini seçerek başlayabilirsiniz.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                        <div class="step-card" onclick="showDisclaimerModal('ad-soyad')" style="cursor: pointer;">
+                            <div class="step-number"><i class="fas fa-user-edit"></i></div>
+                            <div class="step-title">Ad Soyad Değişikliği</div>
+                        <div class="step-description">
+                                Kişisel ad ve soyad değişikliği işlemleri için gerekli belgeler ve süreçler
+                        </div>
+                    </div>
+                    
+                        <div class="step-card" onclick="showDisclaimerModal('evlenme-izni')" style="cursor: pointer;">
+                            <div class="step-number"><i class="fas fa-ring"></i></div>
+                            <div class="step-title">Evlenme İzni</div>
+                        <div class="step-description">
+                                18 yaşından küçükler için evlenme izni başvuru süreci
+                        </div>
+                    </div>
+                    
+                        <div class="step-card" onclick="showDisclaimerModal('ergin-kilma')" style="cursor: pointer;">
+                        <div class="step-number"><i class="fas fa-balance-scale"></i></div>
+                            <div class="step-title">Ergin Kılınma</div>
+                        <div class="step-description">
+                                Reşit olmayan kişilerin ergin kılınması için gerekli işlemler
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim Sayfası -->
+        <section id="contact" class="page-section">
+            <div class="page-title">İletişim</div>
+            <div class="page-subtitle">Bizimle iletişime geçin</div>
+            <div style="text-align: center; padding: 4rem 0;">
+                <p style="font-size: 1.2rem; color: var(--text-secondary);">
+                    İletişim sayfası içeriği burada geliştirilecek...
+                </p>
+            </div>
+        </section>
+
+        <!-- Ad Soyad Değişikliği -->
+        <section id="ad-soyad" class="page-section">
+            <div class="process-page">
+                <div class="process-title">Ad Soyad Değişikliği</div>
+                <div class="process-description">
+                    Kişisel ad ve soyadınızı değiştirmek için gerekli tüm işlemler ve belgeler
+                </div>
+
+                <div class="info-section">
+                    <h2>Bilgilendirme</h2>
+                    <div style="color: var(--text-secondary); line-height: 1.7;">
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                            <h3 style="color: var(--text-primary); font-size: 1.4rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-gavel"></i>
+                                Hukuki Nitelik
+                            </h3>
+                            <p>Ad veya soyad değişikliği, kişinin nüfus kayıtlarında yer alan kimlik bilgilerinin değiştirilmesine yönelik bir <strong>çekişmesiz yargı</strong> işlemidir (HMK m.382). Türk Medeni Kanunu'nun 27. maddesi uyarınca, haklı sebeplerin varlığı halinde ad ve soyadı değişikliği talep edilebilmektedir.</p>
+                            <p><strong>Kanundaki "haklı sebep" ifadesi geniş anlamda değerlendirilir.</strong> Sadece dıştan görünen sebepler değil, kişinin kendi duygusal ve kişisel gerekçeleri de bu kapsamdadır. Örneğin, bir kişi adını ya da soyadını kendine ait hissetmiyorsa, bu bile değişiklik için geçerli bir neden sayılabilir.</p>
+                            <p>Adın ya da soyadının gülünç bulunması, kişide kötü anılar uyandırması, toplumda kötü tanınan bir kişiyle aynı olması veya mesleki ya da sanatsal nedenlerle uygun görülmemesi gibi pek çok farklı sebeple ad veya soyadı değişikliği davası açılabilir.</p>
+                        </div>
+
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                            <h3 style="color: var(--text-primary); font-size: 1.4rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-balance-scale"></i>
+                                Dava Süreci
+                            </h3>
+                            <p>Dava, kişinin <strong>ikamet ettiği yerdeki Asliye Hukuk Mahkemesi'nde</strong> açılır. Davaya Nüfus Müdürlüğü tarafından görevlendirilen bir memur davalı taraf olarak katılır. Mahkemeye sunulan dilekçe ve ek belgeler değerlendirilir; sunulan dilekçe, belgeler ve haklı nedenin niteliğine göre genellikle tek celsede sonuçlanır. Tanıklar dinlenebilir. Gerekli görülürse duruşmaya çağrılabilirsiniz.</p>
+                        </div>
+
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                            <h3 style="color: var(--text-primary); font-size: 1.4rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-clock"></i>
+                                Süre ve Masraf
+                            </h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Ortalama süresi: 1–3 ay
+                                </li>
+                                <li style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    Mahkeme harç ve giderleri: ~500–1500 TL
+                                </li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; text-align: left;">
+                                    <i class="fas fa-user-tie" style="margin-top: 0.2rem;"></i>
+                                    <span>Site yardımıyla bizzat dava açmamanız halinde vekalet ücreti. (Avukat veya vekil zorunluluğu olmasa da hukuki işleminizin eksiksiz yerine getirilmesi ve takibi için uzman bir avukata danışmanız tavsiye edilir.)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 12px;">
+                            <h3 style="color: var(--text-primary); font-size: 1.4rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-file-alt"></i>
+                                Nasıl Başvurulur?
+                            </h3>
+                            <p style="text-align: left;">Bu site aracılığıyla:</p>
+                            <ol style="padding-left: 1.5rem; text-align: left;">
+                                <li style="margin-bottom: 0.5rem; text-align: left;">Size uygun mahkemeyi otomatik belirleyin.</li>
+                                <li style="margin-bottom: 0.5rem; text-align: left;">Dava dilekçesini sistemle birlikte hazırlayın.</li>
+                                <li style="margin-bottom: 0.5rem; text-align: left;">Gerekli belgeleri öğrenin ve tamamlayın.</li>
+                                <li style="margin-bottom: 0.5rem; text-align: left;">E-Devlet üzerinden UYAP Vatandaş Portal'dan veya fiziken adliyedeki tevzi bürosuna giderek dava dilekçenizi ve eklerini teslim edin.</li>
+                                <li style="text-align: left;">Mahkemeden duruşma günü bekleyin.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h2>Mahkeme Tespiti</h2>
+                    <form id="courtFormAdSoyad" class="court-form">
+                        <div class="form-group">
+                            <label for="ilAdSoyad">İl Seçiniz:</label>
+                            <select id="ilAdSoyad" name="il" required>
+                                <option value="">İl seçiniz</option>
+                                <option value="istanbul">İstanbul</option>
+                                <option value="ankara">Ankara</option>
+                                <option value="izmir">İzmir</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ilceAdSoyad">İlçe Seçiniz:</label>
+                            <select id="ilceAdSoyad" name="ilce" required>
+                                <option value="">İlçe seçiniz</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mahkemeAdSoyad">Görevli ve Yetkili Mahkeme:</label>
+                            <input type="text" id="mahkemeAdSoyad" name="mahkeme" readonly>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="info-section">
+                    <h2>Dilekçe Şablonu</h2>
+                    <button class="info-button" onclick="showDilekceHazirla('ad-soyad')">
+                        <i class="fas fa-file-alt"></i>
+                        Ad Soyad Değişikliği Dilekçesi Oluştur
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <h2>Gerekli Belgeler</h2>
+                    <ul class="documents-list">
+                        <li><i class="fas fa-id-card"></i> Nüfus cüzdanı</li>
+                        <li><i class="fas fa-file-alt"></i> Ad değişikliği dilekçesi</li>
+                        <li><i class="fas fa-file-contract"></i> Varsa evlilik cüzdanı</li>
+                        <li><i class="fas fa-file-signature"></i> Varsa nüfus kayıt örneği</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h2>Sonuç</h2>
+                    <div class="result-box">
+                        <h3>Önemli Bilgilendirme</h3>
+                        <p>Ad değişikliği başvurunuz için tüm belgelerin eksiksiz olması gerekmektedir.</p>
+                        <p>Mahkeme seçiminizi doğru yaptığınızdan emin olunuz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evlenme İzni -->
+        <section id="evlenme-izni" class="page-section">
+            <div class="process-page">
+                <div class="process-title">Evlenme Yaşı Gelmeyene Evlenme İzni</div>
+                <div class="process-description">
+                    18 yaşından küçük kişiler için evlenme izni başvuru süreci
+                </div>
+
+                <div class="info-section">
+                    <h2>Hukuki Bilgi</h2>
+                    <p style="color: var(--text-secondary); line-height: 1.7;">
+                        Türk Medeni Kanunu'nun 124/2 maddesi uyarınca, 16 yaşını doldurmuş ancak 18 yaşını doldurmamış kişiler, velilerinin rızası ve mahkeme izni ile evlenebilirler. Evlenme izni için başvuru, küçüğün yerleşim yerindeki aile mahkemesine yapılır.
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h2>Mahkeme Tespiti</h2>
+                    <form id="courtFormEvlenme" class="court-form">
+                        <div class="form-group">
+                            <label for="ilEvlenme">İl Seçiniz:</label>
+                            <select id="ilEvlenme" name="il" required>
+                                <option value="">İl seçiniz</option>
+                                <option value="istanbul">İstanbul</option>
+                                <option value="ankara">Ankara</option>
+                                <option value="izmir">İzmir</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ilceEvlenme">İlçe Seçiniz:</label>
+                            <select id="ilceEvlenme" name="ilce" required>
+                                <option value="">İlçe seçiniz</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mahkemeEvlenme">Görevli ve Yetkili Mahkeme:</label>
+                            <input type="text" id="mahkemeEvlenme" name="mahkeme" readonly>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="info-section">
+                    <h2>Dilekçe Şablonu</h2>
+                    <button class="info-button" onclick="showDilekceHazirla('evlenme-izni')">
+                        <i class="fas fa-file-alt"></i>
+                        Evlenme İzni Dilekçesi Oluştur
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <h2>Gerekli Belgeler</h2>
+                    <ul class="documents-list">
+                        <li><i class="fas fa-id-card"></i>  Nüfus cüzdanı</li>
+                        <li><i class="fas fa-file-alt"></i> Evlenme izni dilekçesi</li>
+                        <li><i class="fas fa-file-medical"></i> Sağlık raporu</li>
+                        <li><i class="fas fa-file-signature"></i> Veli muvafakatnamesi</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h2>Sonuç</h2>
+                    <div class="result-box">
+                        <h3>Önemli Bilgilendirme</h3>
+                        <p>Evlenme izni başvurusu için tüm belgelerin eksiksiz olması gerekmektedir.</p>
+                        <p>Sağlık raporunun güncel olmasına dikkat ediniz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ergin Kılınma -->
+        <section id="ergin-kilma" class="page-section">
+            <div class="process-page">
+                <div class="process-title">Ergin Kılınma</div>
+                <div class="process-description">
+                    Reşit olmayan kişilerin hukuki olarak ergin kılınması işlemleri
+                </div>
+
+                <div class="info-section">
+                    <h2>Hukuki Bilgi</h2>
+                    <p style="color: var(--text-secondary); line-height: 1.7;">
+                        Türk Medeni Kanunu'nun 12. maddesi uyarınca, 15 yaşını dolduran küçük, kendi isteği ve velisinin rızasıyla mahkemece ergin kılınabilir. Ergin kılınma için başvuru, küçüğün yerleşim yerindeki asliye hukuk mahkemesine yapılır.
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h2>Mahkeme Tespiti</h2>
+                    <form id="courtFormErgin" class="court-form">
+                        <div class="form-group">
+                            <label for="ilErgin">İl Seçiniz:</label>
+                            <select id="ilErgin" name="il" required>
+                                <option value="">İl seçiniz</option>
+                                <option value="istanbul">İstanbul</option>
+                                <option value="ankara">Ankara</option>
+                                <option value="izmir">İzmir</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ilceErgin">İlçe Seçiniz:</label>
+                            <select id="ilceErgin" name="ilce" required>
+                                <option value="">İlçe seçiniz</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mahkemeErgin">Görevli ve Yetkili Mahkeme:</label>
+                            <input type="text" id="mahkemeErgin" name="mahkeme" readonly>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="info-section">
+                    <h2>Dilekçe Şablonu</h2>
+                    <button class="info-button" onclick="showDilekceHazirla('ergin-kilma')">
+                        <i class="fas fa-file-alt"></i>
+                        Ergin Kılınma Dilekçesi Oluştur
+                    </button>
+                </div>
+
+                <div class="info-section">
+                    <h2>Gerekli Belgeler</h2>
+                    <ul class="documents-list">
+                        <li><i class="fas fa-id-card"></i> Nüfus cüzdanı</li>
+                        <li><i class="fas fa-file-alt"></i> Ergin kılınma dilekçesi</li>
+                        <li><i class="fas fa-file-signature"></i> Veli muvafakatnamesi</li>
+                        <li><i class="fas fa-file-medical"></i> Sağlık raporu</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h2>Sonuç</h2>
+                    <div class="result-box">
+                        <h3>Önemli Bilgilendirme</h3>
+                        <p>Ergin kılınma başvurusu için tüm belgelerin eksiksiz olması gerekmektedir.</p>
+                        <p>Veli muvafakatnamesinin noter onaylı olması gerekmektedir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dilekçe Şablonu -->
+        <section id="dilekce-sablonu" class="page-section">
+            <div class="dilekce-container">
+                <div class="dilekce-header">
+                    <h2 class="dilekce-title" id="dilekceTypeTitle">Dilekçe Şablonu</h2>
+                </div>
+
+                <div class="dilekce-content">
+                    <div class="dilekce-field">
+                        <label for="dilekceMetni">Dilekçe Metni:</label>
+                        <textarea id="dilekceMetni" placeholder="Dilekçe metninizi giriniz" style="min-height: 500px;"></textarea>
+                    </div>
+                </div>
+
+                <div class="dilekce-actions">
+                    <button class="dilekce-button" onclick="window.previewDilekce()">
+                        <i class="fas fa-eye"></i>
+                        Önizle
+                    </button>
+                    <button class="dilekce-button" onclick="downloadPDF()">
+                        <i class="fas fa-download"></i>
+                        PDF İndir
+                    </button>
+                    <button class="dilekce-button secondary" onclick="showPage('home')">
+                        <i class="fas fa-arrow-left"></i>
+                        Geri Dön
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Önizleme Modal -->
+        <div id="previewModal" class="modal-overlay">
+            <div class="preview-modal">
+                <div class="preview-header">
+                    <h3>Dilekçe Önizleme</h3>
+                    <button type="button" class="preview-close" onclick="closePreview()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="previewContent" class="preview-content"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Chat Interface -->
+    <div class="ai-chat-container">
+        <div class="ai-chat-header">
+            <h3>Hukuki Asistan</h3>
+            <button class="ai-chat-toggle">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="ai-chat-body">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        <div class="ai-chat-input">
+            <input type="text" placeholder="Mesajınızı yazın...">
+            <button>
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Popup -->
+    <div class="modal-overlay" id="disclaimerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Önemli Bilgilendirme</h2>
+            </div>
+            <div class="modal-body">
+                <div class="disclaimer-text">
+                    <p>Lütfen bu platformu kullanmadan önce aşağıdaki metni dikkatlice okuyunuz.</p>
+                    
+                    <h3>1. HİZMETİN KAPSAMI</h3>
+                    <p>Bu internet sitesinde sunulan tüm dilekçe şablonları, yönlendirmeler ve içerikler yalnızca genel bilgilendirme amacıyla hazırlanmıştır.</p>
+                    <p>Yayınlanan dilekçeler ve içerikler, hiçbir şekilde hukuki danışmanlık hizmeti niteliği taşımamaktadır.</p>
+                    <p>Her somut olay kendine özgüdür; sitedeki bilgiler, sizin özel hukuki durumunuza uygun veya yeterli olmayabilir.</p>
+                    <p>Platformdaki şablonlar, kullanıcıya örnek oluşturmak amacıyla sunulmakta olup, mevzuat değişiklikleri nedeniyle güncelliğini yitirmiş olabilir.</p>
+
+                    <h3>2. YASAL SINIRLAMALAR</h3>
+                    <p>Bu platform, 1136 sayılı Avukatlık Kanunu kapsamında bireysel hukuki danışmanlık hizmeti sunmaz.</p>
+                    <p>Site içeriği ile avukat-müvekkil ilişkisi kurulmaz ve hiçbir içerik bu ilişkinin ikamesi olarak kullanılamaz.</p>
+                    <p>Dilekçe örnekleri ve açıklamalar, yalnızca genel yönlendirme amacıyla paylaşılmaktadır.</p>
+                    <p>Bu platform, herhangi bir kamu kurumu, baro veya resmi makam hizmeti değildir.</p>
+
+                    <h3>3. ÖNEMLİ UYARI</h3>
+                    <p>Kendi hukuki durumunuza ilişkin doğru adımları atmak ve hak kaybına uğramamak için uzman bir avukata danışmanız tavsiye edilir.</p>
+                    <p>Bu platform üzerinden sağlanan bilgiler, zaman zaman yapay zekâ destekli, algoritmik ya da otomatik sistemler aracılığıyla oluşturulabilir. Bu nedenle:</p>
+                    <p>İnsan denetimiyle hazırlanmış profesyonel hukuki görüşlerin yerine geçmez.</p>
+
+                    <h3>4. SORUMLULUK SINIRLANDIRMASI</h3>
+                    <p>Kullanıcılar:</p>
+                    <ul>
+                        <li>Site içeriklerinin doğruluğunu ve güncelliğini kontrol etmekle yükümlüdür.</li>
+                        <li>Şablonları kullanırken, kendi özel durumlarına uygunluğunu değerlendirmekle sorumludur.</li>
+                        <li>Şablonları düzenlemeden ve doğrulatmadan kullanmaları halinde doğabilecek tüm sonuçları kabul etmiş sayılır.</li>
+                    </ul>
+
+                    <h3>5. HUKUKİ SORUMLULUK UYARISI</h3>
+                    <p>Platformun kullanımı sonucu ortaya çıkabilecek her türlü:</p>
+                    <ul>
+                        <li>Hukuki</li>
+                        <li>Cezai</li>
+                        <li>İdari</li>
+                        <li>Mali</li>
+                    </ul>
+                    <p>sorumluluk tamamen kullanıcıya aittir.</p>
+                    <p>Platform yöneticileri, içerik üreticileri ve site sahipleri, doğrudan veya dolaylı hiçbir zarar, kayıp veya uyuşmazlıktan ötürü sorumluluk kabul etmez.</p>
+
+                    <h3>6. KİŞİSEL VERİLER VE AÇIK RIZA</h3>
+                    <p>Bu onay formunu işaretlemekle birlikte:</p>
+                    <ul>
+                        <li>Platformun [KVKK Aydınlatma Metni]'ni okuduğumu,</li>
+                        <li>Gerekli bilgilendirme kapsamında kişisel verilerimin işlenmesini anladığımı ve kabul ettiğimi</li>
+                    </ul>
+                    <p>beyan ederim.</p>
+
+                    <h3>7. KULLANICI ONAYI</h3>
+                    <p>Aşağıdaki kutucuğu işaretleyerek:</p>
+                    <ul>
+                        <li>Yukarıdaki bilgilendirme ve sorumluluk reddi metnini okuduğumu, anladığımı ve kabul ettiğimi,</li>
+                        <li>Sitedeki içerikleri kullanırken tüm sorumluluğun bana ait olduğunu,</li>
+                        <li>Platform sahipleri ve içerik sağlayıcılarının hiçbir hukuki sorumluluğunun bulunmadığını,</li>
+                        <li>Gerektiğinde uzman bir avukata danışmam gerektiğini,</li>
+                    </ul>
+                    <p>kabul ve taahhüt ediyorum.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="checkbox-container">
+                    <input type="checkbox" id="disclaimerCheckbox" onchange="toggleContinueButton()">
+                    <label for="disclaimerCheckbox" class="checkbox-label">
+                        Yukarıdaki bilgilendirmeyi okudum ve kabul ediyorum
+                    </label>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-continue" id="continueButton" onclick="continueToProcess()">
+                        Devam Et
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    
+</body>
+</html>
